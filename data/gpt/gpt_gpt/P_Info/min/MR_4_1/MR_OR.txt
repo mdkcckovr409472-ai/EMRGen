@@ -1,0 +1,22 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.elements;
+    int n = tc.n;
+    
+    double Os = min(Ts, n);
+    
+    TestCase Tf_case = change(tc);
+    
+    double* Tf = Tf_case.elements;
+    double Of = min(Tf, n);
+    
+    int is_valid = 0;
+    const double epsilon = 1e-9;
+    if (std::abs((Os / 2.0) - Of) < epsilon) {
+        is_valid = 1;
+    }
+    
+    delete[] Tf_case.elements;
+    
+    return is_valid;
+}

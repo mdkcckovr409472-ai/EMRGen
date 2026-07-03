@@ -1,0 +1,22 @@
+TestCase z21Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_k = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_k, t1.k, t1.n * sizeof(double));
+    follow_case.k = follow_case_k;
+    
+    if (follow_case.n < 2) {
+        
+        return follow_case;
+    }
+    
+    srand(time(NULL)); 
+    for (int i = follow_case.n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        double temp = follow_case.k[i];
+        follow_case.k[i] = follow_case.k[j];
+        follow_case.k[j] = temp;
+    }
+    
+    return follow_case;
+}

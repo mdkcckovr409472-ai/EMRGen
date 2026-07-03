@@ -1,0 +1,21 @@
+TestCase z55Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_sample2 = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_sample2, t1.sample2, t1.n * sizeof(double));
+follow_case.sample2 = follow_case_sample2;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+srand(time(NULL)); 
+for (int i = follow_case.n - 1; i > 0; i--) {
+    int j = rand() % (i + 1);
+    double temp = follow_case.sample2[i];
+    follow_case.sample2[i] = follow_case.sample2[j];
+    follow_case.sample2[j] = temp;
+}
+
+return follow_case;}

@@ -1,0 +1,33 @@
+int check(TestCase tc) {
+    
+    double* Ts_data = new double[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        Ts_data[i] = tc.data[i];
+    }
+    int k = tc.k;
+    int n = tc.n;
+
+    double* Os = power(Ts_data, k, n);
+
+    TestCase Tf_case = change(tc);
+    double* Tf_data = Tf_case.data;
+
+    double* Of = power(Tf_data, k, n);
+
+    int is_valid = 1;
+    double divisor = pow(2.0, k);
+    const double eps = 1e-9;  
+    for (int i = 0; i < n; i++) {
+        double expected = Os[i] / divisor;
+        if (fabs(Of[i] - expected) > eps) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    delete[] Ts_data;
+    delete[] Os;  
+    delete[] Tf_data;
+
+    return is_valid;
+}

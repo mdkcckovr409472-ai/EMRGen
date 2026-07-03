@@ -1,0 +1,16 @@
+TestCase z6Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_x = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_x, t1.x, t1.n * sizeof(double));
+    follow_case.x = follow_case_x;
+    
+    if (follow_case.n < 1) {
+        return follow_case;
+    }
+    
+    if (follow_case.x[follow_case.n - 1] < 100.0) {
+        follow_case.x[follow_case.n - 1] = 100.0;
+    }
+    return follow_case;
+}

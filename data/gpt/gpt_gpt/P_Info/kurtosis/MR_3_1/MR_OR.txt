@@ -1,0 +1,16 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.data;
+    int n = tc.n;
+
+    double Os = kurtosis(Ts, n);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = kurtosis(Tf_case.data, Tf_case.n);
+
+    const double EPSILON = 1e-9;
+    int is_valid = (std::abs(Os - Of) < EPSILON) ? 1 : 0;
+
+    return is_valid;
+}

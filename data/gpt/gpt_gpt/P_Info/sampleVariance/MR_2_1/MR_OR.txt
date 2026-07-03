@@ -1,0 +1,24 @@
+int check(TestCase tc) {
+    
+    double* elements_s = tc.elements;
+    int n = tc.n;
+    double mean = tc.mean;
+
+    double Os = sampleVariance(elements_s, mean, n);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = sampleVariance(Tf_case.elements, mean, n);
+
+    int is_valid = 0;
+    double epsilon = 1e-9;
+    if (std::abs(Os - Of) < epsilon) {
+        is_valid = 1;
+    }
+
+    if (Tf_case.elements != tc.elements) {
+        delete[] Tf_case.elements;
+    }
+
+    return is_valid;
+}

@@ -1,0 +1,19 @@
+TestCase z40Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_b = (int*)malloc(t1.n * sizeof(int));
+memcpy(follow_case_b, t1.b, t1.n * sizeof(int));
+follow_case.b = follow_case_b;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+int idx1 = rand() % follow_case.n;
+int idx2 = rand() % follow_case.n;
+int temp = follow_case.b[idx1];
+follow_case.b[idx1] = follow_case.b[idx2];
+follow_case.b[idx2] = temp;
+
+return follow_case;}

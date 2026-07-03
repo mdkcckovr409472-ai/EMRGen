@@ -1,0 +1,43 @@
+int check(TestCase tc) {
+    if (tc.data == nullptr || tc.n <= 0) return 0;
+    
+    double* Ts = tc.data;
+    int n = tc.n;
+    
+    double* Os = standardize(Ts, n);
+    if (Os == nullptr) return 0;
+    
+    TestCase Tf_case = change(tc);
+    
+    double* Of = nullptr;
+    if (Tf_case.data != nullptr) {
+        Of = standardize(Tf_case.data, Tf_case.n);
+    }
+    if (Of == nullptr) {
+        free(Os);
+        if (Tf_case.data != tc.data) free(Tf_case.data);
+        return 0;
+    }
+    
+    int is_valid = 0;
+    if (n % 2 == 1 && Tf_case.data != tc.data) {
+        
+        int different = 0;
+        for (int i = 0; i < n; i++) {
+            if (Os[i] != Of[i]) {
+                different = 1;
+                break;
+            }
+        }
+        if (different) is_valid = 1;
+    } else {
+        
+        is_valid = 0;
+    }
+    
+    free(Os);
+    free(Of);
+    if (Tf_case.data != tc.data) free(Tf_case.data);
+    
+    return is_valid;
+}

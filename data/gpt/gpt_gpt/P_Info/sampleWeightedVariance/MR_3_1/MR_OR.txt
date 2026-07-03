@@ -1,0 +1,16 @@
+int check(TestCase tc) {
+    
+    double Os = sampleWeightedVariance(tc.data, tc.weights, tc.n);
+
+    TestCase Tf = change(tc);
+
+    double Of = sampleWeightedVariance(Tf.data, Tf.weights, Tf.n);
+
+    int is_valid = (Of != Os) ? 1 : 0;
+
+    if (Tf.data != tc.data) {
+        delete[] Tf.data;
+    }
+
+    return is_valid;
+}

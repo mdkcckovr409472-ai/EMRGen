@@ -1,0 +1,22 @@
+int check(TestCase tc) {
+    
+    double* p1_s = tc.p1;
+    double* p2_s = tc.p2;
+    int n_s = tc.n;
+
+    double Os = cosineDistance(p1_s, p2_s, n_s);
+
+    TestCase Tf_case = change(tc);
+
+    double* p1_f = Tf_case.p1;
+    double* p2_f = Tf_case.p2;
+    int n_f = Tf_case.n;
+    double Of = cosineDistance(p1_f, p2_f, n_f);
+
+    int is_valid = 0;
+    if (Os != Of) {
+        is_valid = 1;
+    }
+
+    return is_valid;
+}

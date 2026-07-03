@@ -1,0 +1,14 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc; 
+    if (tf.n > 1 && tf.sortedElements != nullptr) {
+        
+        double* newArray = new double[tf.n];
+        for (int i = 0; i < tf.n; ++i) {
+            newArray[i] = tf.sortedElements[i];
+        }
+        
+        std::sort(newArray, newArray + tf.n);
+        tf.sortedElements = newArray;
+    }
+    return tf;
+}

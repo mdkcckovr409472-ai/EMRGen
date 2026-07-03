@@ -1,0 +1,15 @@
+TestCase z29Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_y = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_y, t1.y, t1.n * sizeof(double));
+follow_case.y = follow_case_y;
+
+if (follow_case.n > 0) {
+    
+    for (int i = 0; i < follow_case.n; i++) {
+        follow_case.y[i] = follow_case.y[i] + 0.5;
+    }
+}
+
+return follow_case;}

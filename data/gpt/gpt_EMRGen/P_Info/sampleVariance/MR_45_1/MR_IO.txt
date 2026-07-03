@@ -1,0 +1,8 @@
+TestCase z45Change(TestCase t1) {
+    TestCase follow_case = t1;
+
+    double perturb = ((double)rand() / RAND_MAX - 0.5) * 0.02; 
+    follow_case.mean += perturb;
+
+    return follow_case;
+}

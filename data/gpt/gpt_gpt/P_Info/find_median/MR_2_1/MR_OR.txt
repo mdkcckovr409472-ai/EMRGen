@@ -1,0 +1,40 @@
+int check(TestCase tc) {
+    
+    int* Ts = tc.a;
+    int n = tc.n;
+    if (Ts == nullptr || n <= 0) {
+        return 0;
+    }
+    
+    int* Ts_copy = new int[n];
+    for (int i = 0; i < n; i++) {
+        Ts_copy[i] = Ts[i];
+    }
+    double Os = find_median(Ts_copy, n);
+    delete[] Ts_copy;
+
+    TestCase Tf_case = change(tc);
+
+    if (Tf_case.a == nullptr || Tf_case.n != n) {
+        
+        if (Tf_case.a != tc.a) {
+            delete[] Tf_case.a;
+        }
+        return 0;
+    }
+
+    int* Tf_copy = new int[n];
+    for (int i = 0; i < n; i++) {
+        Tf_copy[i] = Tf_case.a[i];
+    }
+    double Of = find_median(Tf_copy, n);
+    delete[] Tf_copy;
+
+    int is_valid = (Os > Of) ? 1 : 0;
+
+    if (Tf_case.a != tc.a) {
+        delete[] Tf_case.a;
+    }
+
+    return is_valid;
+}

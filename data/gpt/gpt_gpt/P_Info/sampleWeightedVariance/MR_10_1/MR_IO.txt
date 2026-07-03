@@ -1,0 +1,16 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    double* newWeights = new double[tc.n];
+    for (int i = 0; i < tc.n; ++i) {
+        newWeights[i] = tc.weights[i];
+    }
+    
+    int start = (tc.n >= 3) ? (tc.n - 3) : 0;
+    for (int i = start; i < tc.n; ++i) {
+        newWeights[i] *= 3;
+    }
+    tf.weights = newWeights;
+    
+    return tf;
+}

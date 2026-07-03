@@ -1,0 +1,20 @@
+TestCase z19Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+follow_case.a = follow_case_a;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+int half = follow_case.n / 2;
+for (int i = 0; i < half; i++) {
+    int temp = follow_case.a[i];
+    follow_case.a[i] = follow_case.a[half + i + (follow_case.n % 2)];
+    follow_case.a[half + i + (follow_case.n % 2)] = temp;
+}
+
+return follow_case;}

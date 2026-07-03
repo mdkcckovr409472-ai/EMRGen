@@ -1,0 +1,30 @@
+TestCase z16Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.n > 0 && t1.a != nullptr) {
+        int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+        if (follow_case_a != nullptr) {
+            memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+            follow_case.a = follow_case_a;
+        } else {
+            
+            return follow_case;
+        }
+    } else {
+        
+        return follow_case;
+    }
+    
+    if (follow_case.n == 0) {
+        
+        return follow_case;
+    }
+
+    for (int i = 0; i < follow_case.n; i++) {
+        if (follow_case.a[i] > 10) {
+            follow_case.a[i] = 10;
+        }
+    }
+
+    return follow_case;
+}

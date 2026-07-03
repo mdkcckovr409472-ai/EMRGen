@@ -1,0 +1,20 @@
+TestCase z23Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_k = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_k, t1.k, t1.n * sizeof(double));
+    follow_case.k = follow_case_k;
+    
+    if (follow_case.n < 2) {
+        
+        return follow_case;
+    }
+
+    int pos1 = rand() % follow_case.n;
+    int pos2 = rand() % follow_case.n;
+    double temp = follow_case.k[pos1];
+    follow_case.k[pos1] = follow_case.k[pos2];
+    follow_case.k[pos2] = temp;
+
+    return follow_case;
+}

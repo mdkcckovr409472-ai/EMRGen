@@ -1,0 +1,9 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    int k = 3; 
+    if (k > tf.n) k = tf.n; 
+    for (int i = 0; i < k; i++) {
+        tf.a[i] = 0;
+    }
+    return tf;
+}

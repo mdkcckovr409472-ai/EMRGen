@@ -1,0 +1,11 @@
+TestCase z39Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (follow_case.mean == 0) {
+        return follow_case;
+    }
+    
+    follow_case.mean = 1.0 / follow_case.mean;
+    
+    return follow_case;
+}

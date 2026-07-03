@@ -1,0 +1,7 @@
+TestCase z30Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    follow_case.k = follow_case.k - 1;
+    
+    return follow_case;
+}

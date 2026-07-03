@@ -1,0 +1,20 @@
+TestCase z15Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_values = (int*)malloc(t1.n * sizeof(int));
+memcpy(follow_case_values, t1.values, t1.n * sizeof(int));
+follow_case.values = follow_case_values;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+int idx1 = rand() % follow_case.n;
+int idx2 = rand() % follow_case.n;
+
+int temp = follow_case.values[idx1];
+follow_case.values[idx1] = follow_case.values[idx2];
+follow_case.values[idx2] = temp;
+
+return follow_case;}

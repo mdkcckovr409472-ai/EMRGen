@@ -1,0 +1,17 @@
+TestCase z15Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_data = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_data, t1.data, t1.n * sizeof(double));
+    follow_case.data = follow_case_data;
+    
+    if (follow_case.n <= 0) {
+        
+        return follow_case;
+    }
+
+    srand(time(NULL)); 
+    int random_index = rand() % follow_case.n; 
+    follow_case.data[random_index] = 1e6; 
+
+    return follow_case;}

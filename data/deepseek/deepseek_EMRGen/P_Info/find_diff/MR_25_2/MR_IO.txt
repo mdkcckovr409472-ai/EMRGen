@@ -1,0 +1,19 @@
+TestCase z25Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_a = (int*)malloc(t1.na * sizeof(int));
+memcpy(follow_case_a, t1.a, t1.na * sizeof(int));
+follow_case.a = follow_case_a;
+
+if (follow_case.na <= 0) {
+    return follow_case;
+}
+
+if (follow_case.na % 2 == 0) {
+    int start_index = follow_case.na / 2;
+    for (int i = start_index; i < follow_case.na; i++) {
+        follow_case.a[i] += 10;
+    }
+}
+
+return follow_case;}

@@ -1,0 +1,19 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_a = (int*)malloc(tc.n * sizeof(int));
+    memcpy(new_a, tc.a, tc.n * sizeof(int));
+
+    int max_val = new_a[0];
+    for (int i = 1; i < tc.n; i++) {
+        if (new_a[i] > max_val) {
+            max_val = new_a[i];
+        }
+    }
+
+    new_a[0] = max_val;
+
+    tf.a = new_a;
+
+    return tf;
+}

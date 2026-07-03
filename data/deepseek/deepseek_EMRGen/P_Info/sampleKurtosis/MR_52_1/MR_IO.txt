@@ -1,0 +1,7 @@
+TestCase z52Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    follow_case.sampleVariance = DBL_MAX;
+    
+    return follow_case;
+}

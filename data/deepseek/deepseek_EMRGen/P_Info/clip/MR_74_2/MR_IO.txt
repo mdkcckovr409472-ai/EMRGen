@@ -1,0 +1,7 @@
+TestCase z74Change(TestCase t1) {
+    TestCase follow_case = t1;
+
+    follow_case.upperLim = INT_MIN;
+
+    return follow_case;
+}

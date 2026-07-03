@@ -1,0 +1,15 @@
+TestCase z32Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_y = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_y, t1.y, t1.n * sizeof(double));
+    follow_case.y = follow_case_y;
+    
+    if (follow_case.n < 1) {
+        return follow_case;
+    }
+    
+    int idx = rand() % follow_case.n;
+    follow_case.y[idx] += 0.5;
+    return follow_case;
+}

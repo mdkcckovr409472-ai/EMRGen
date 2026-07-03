@@ -1,0 +1,19 @@
+int check(TestCase tc) {
+    int n = tc.n;
+    int* a_orig = new int[n];
+    for (int i = 0; i < n; i++) {
+        a_orig[i] = tc.a[i];
+    }
+    
+    double Os = find_median(a_orig, n);
+
+    TestCase Tf_case = change(tc);
+    double Of = find_median(Tf_case.a, Tf_case.n);
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    delete[] a_orig;
+    delete[] Tf_case.a;
+
+    return is_valid;
+}

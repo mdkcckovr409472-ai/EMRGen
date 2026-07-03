@@ -1,0 +1,18 @@
+TestCase z27Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(follow_case.n * sizeof(int));
+    memcpy(follow_case_a, follow_case.a, follow_case.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n < 3) {
+        
+        return follow_case;
+    }
+    
+    int idx = rand() % (follow_case.n - 2) + 1;  
+    
+    follow_case.a[idx] = (follow_case.a[idx - 1] + follow_case.a[idx + 1]) / 2;
+    
+    return follow_case;
+}

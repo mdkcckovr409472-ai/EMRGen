@@ -1,0 +1,21 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_a = (int*)malloc(tc.n * sizeof(int));
+    if (new_a == NULL) {
+        tf.a = NULL;
+        return tf;
+    }
+    memcpy(new_a, tc.a, tc.n * sizeof(int));
+    
+    int min_val = tc.a[0];
+    for (int i = 1; i < tc.n; i++) {
+        if (tc.a[i] < min_val) {
+            min_val = tc.a[i];
+        }
+    }
+    
+    new_a[tc.n - 1] = min_val;
+    tf.a = new_a;
+    return tf;
+}

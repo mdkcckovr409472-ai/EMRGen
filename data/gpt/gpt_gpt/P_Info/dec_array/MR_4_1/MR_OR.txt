@@ -1,0 +1,40 @@
+int check(TestCase tc) {
+    
+    int* Ts_a = tc.a;
+    int k = tc.k;
+    int n = tc.n;
+
+    int* Os = dec_array(Ts_a, k, n);
+    if (Os == NULL) {
+        return 0; 
+    }
+
+    TestCase Tf_case = change(tc);
+    int* Tf_a = Tf_case.a;
+
+    int* Of = dec_array(Tf_a, k, n);
+    if (Of == NULL) {
+        free(Os);
+        if (Tf_a != tc.a) {
+            free(Tf_a);
+        }
+        return 0;
+    }
+
+    int is_valid = 1;
+    for (int i = 0; i < n; ++i) {
+        if (Os[i] != Of[i]) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    free(Os);
+    free(Of);
+    
+    if (Tf_a != tc.a) {
+        free(Tf_a);
+    }
+
+    return is_valid;
+}

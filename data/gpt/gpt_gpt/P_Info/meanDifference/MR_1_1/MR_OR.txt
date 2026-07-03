@@ -1,0 +1,24 @@
+int check(TestCase tc) {
+    
+    double* sample1_s = tc.sample1;
+    double* sample2_s = tc.sample2;
+    int n = tc.n;
+
+    double Os = meanDifference(sample1_s, sample2_s, n);
+
+    TestCase Tf_case = change(tc);
+
+    double* sample1_f = Tf_case.sample1;
+    double* sample2_f = Tf_case.sample2;
+    double Of = meanDifference(sample1_f, sample2_f, n);
+
+    int is_valid = 0;
+    const double EPS = 1e-9;
+    if (std::abs(Of - (Os + 1)) < EPS) {
+        is_valid = 1;
+    }
+
+    delete[] sample1_f;
+
+    return is_valid;
+}

@@ -1,0 +1,19 @@
+int check(TestCase tc) {
+    
+    int* Ts = tc.a;
+    int n = tc.n;
+    
+    int Os = cnt_zeroes(Ts, n);
+    
+    TestCase Tf_case = change(tc);
+    
+    int Of = cnt_zeroes(Tf_case.a, n);
+    
+    int is_valid = (Os == Of) ? 1 : 0;
+    
+    if (Tf_case.a != tc.a) {
+        delete[] Tf_case.a;
+    }
+    
+    return is_valid;
+}

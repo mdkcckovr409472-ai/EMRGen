@@ -1,0 +1,20 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.data;
+    int n = tc.n;
+    
+    double Os = harmonicMean(Ts, n);
+
+    TestCase Tf_case = change(tc);
+    double* Tf = Tf_case.data;
+
+    double Of = harmonicMean(Tf, n);
+
+    int is_valid = 0;
+    constexpr double EPS = 1e-12;
+    if (std::abs(Os - Of) < EPS) {
+        is_valid = 1;
+    }
+
+    return is_valid;
+}

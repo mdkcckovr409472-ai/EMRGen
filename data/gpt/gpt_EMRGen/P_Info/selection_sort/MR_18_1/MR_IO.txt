@@ -1,0 +1,27 @@
+TestCase z18Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_list = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_list, t1.list, t1.n * sizeof(int));
+    follow_case.list = follow_case_list;
+    
+    if (follow_case.n == 0) {
+        return follow_case;
+    }
+    
+    for (int i = 0; i < follow_case.n - 1; ++i) {
+        int max_idx = i;
+        for (int j = i + 1; j < follow_case.n; ++j) {
+            if (follow_case.list[j] > follow_case.list[max_idx]) {
+                max_idx = j;
+            }
+        }
+        if (max_idx != i) {
+            int temp = follow_case.list[i];
+            follow_case.list[i] = follow_case.list[max_idx];
+            follow_case.list[max_idx] = temp;
+        }
+    }
+    
+    return follow_case;
+}

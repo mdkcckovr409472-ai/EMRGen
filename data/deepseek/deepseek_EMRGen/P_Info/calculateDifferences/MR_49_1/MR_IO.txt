@@ -1,0 +1,23 @@
+TestCase z49Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_y = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_y, t1.y, t1.n * sizeof(double));
+follow_case.y = follow_case_y;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+for (int i = 0; i < follow_case.n - 1; i++) {
+    for (int j = 0; j < follow_case.n - i - 1; j++) {
+        if (follow_case.y[j] < follow_case.y[j + 1]) {
+            double temp = follow_case.y[j];
+            follow_case.y[j] = follow_case.y[j + 1];
+            follow_case.y[j + 1] = temp;
+        }
+    }
+}
+
+return follow_case;}

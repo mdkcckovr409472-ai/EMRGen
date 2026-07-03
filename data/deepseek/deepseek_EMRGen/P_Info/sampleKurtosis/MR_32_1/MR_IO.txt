@@ -1,0 +1,10 @@
+TestCase z32Change(TestCase t1) {
+TestCase follow_case = t1;
+
+if (follow_case.sampleVariance == 0.0) {
+    return follow_case;
+}
+
+follow_case.sampleVariance = follow_case.sampleVariance / 10.0;
+
+return follow_case;}

@@ -1,0 +1,22 @@
+TestCase z9Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    if (t1.n > 0 && t1.a != NULL) {
+        memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    }
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n < 1) {
+        
+        return follow_case;
+    }
+
+    int index = 0;
+    if (follow_case.n > 1) {
+        index = rand() % follow_case.n;
+    }
+    follow_case.a[index] -= 1;
+
+    return follow_case;
+}

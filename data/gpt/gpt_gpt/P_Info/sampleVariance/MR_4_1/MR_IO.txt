@@ -1,0 +1,5 @@
+TestCase change(TestCase tc) {
+    
+    tc.elements[0] = std::numeric_limits<double>::max();
+    return tc;
+}

@@ -1,0 +1,19 @@
+TestCase z12Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_expected = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_expected, t1.expected, t1.n * sizeof(double));
+    follow_case.expected = follow_case_expected;
+    
+    if (follow_case.n <= 0) {
+        return follow_case;
+    }
+
+    int idx = rand() % follow_case.n;
+    double maxVal = 1.0e308;
+    if (follow_case.expected[idx] < maxVal) {
+        follow_case.expected[idx] = maxVal;
+    }
+
+    return follow_case;
+}

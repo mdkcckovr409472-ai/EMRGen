@@ -1,0 +1,6 @@
+TestCase z64Change(TestCase t1) {
+TestCase follow_case = t1;
+
+follow_case.right = -1;
+
+return follow_case;}

@@ -1,0 +1,6 @@
+TestCase z31Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    follow_case.sampleVariance = follow_case.sampleVariance * 10.0;
+    return follow_case;
+}

@@ -1,0 +1,18 @@
+TestCase z8Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_list = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_list, t1.list, t1.n * sizeof(int));
+    follow_case.list = follow_case_list;
+    
+    if (follow_case.n == 0) {
+        return follow_case;
+    }
+    
+    int random_index = rand() % follow_case.n;
+    if (follow_case.list[random_index] < INT_MAX) {
+        follow_case.list[random_index] = INT_MAX;
+    }
+    
+    return follow_case;
+}

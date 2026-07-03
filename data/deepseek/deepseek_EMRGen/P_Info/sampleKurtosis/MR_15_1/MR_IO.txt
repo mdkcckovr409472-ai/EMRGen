@@ -1,0 +1,6 @@
+TestCase z15Change(TestCase t1) {
+TestCase follow_case = t1;
+
+follow_case.moment4 = ceil(follow_case.moment4);
+
+return follow_case;}

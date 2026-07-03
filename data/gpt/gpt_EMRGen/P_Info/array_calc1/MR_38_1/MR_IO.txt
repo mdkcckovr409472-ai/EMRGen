@@ -1,0 +1,8 @@
+TestCase z38Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double kd = (double)follow_case.k;
+    (void)kd; 
+
+    return follow_case;
+}

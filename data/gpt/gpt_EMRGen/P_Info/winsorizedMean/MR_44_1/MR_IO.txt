@@ -1,0 +1,7 @@
+TestCase z44Change(TestCase t1) {
+    TestCase follow_case = t1;
+
+    follow_case.left = -follow_case.left;
+
+    return follow_case;
+}

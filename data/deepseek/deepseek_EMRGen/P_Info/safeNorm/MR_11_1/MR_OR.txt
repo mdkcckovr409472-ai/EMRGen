@@ -1,0 +1,27 @@
+int z11check(double result1, double result2) {
+    
+    double A = result1;
+    double B = result2;
+    
+    if (A != A || B != B) return 0; 
+    
+    int A_is_inf = (A > 1e308 || A < -1e308 || A != A); 
+    int B_is_inf = (B > 1e308 || B < -1e308 || B != B);
+    if (A_is_inf || B_is_inf) {
+        
+        if (A >= B) return 1;
+        else return 0;
+    }
+    
+    double epsilon = 1e-5;
+    
+    double max_abs = (fabs(A) > fabs(B)) ? fabs(A) : fabs(B);
+    if (max_abs < 1.0) max_abs = 1.0;
+    double tol = epsilon * max_abs;
+    
+    if (A < B - tol) {
+        return 0;
+    }
+    
+    return 1;
+}

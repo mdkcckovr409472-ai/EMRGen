@@ -1,0 +1,19 @@
+TestCase z22Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_a = (int*)malloc(t1.na * sizeof(int));
+memcpy(follow_case_a, t1.a, t1.na * sizeof(int));
+follow_case.a = follow_case_a;
+
+if (follow_case.na <= 0) {
+    
+    return follow_case;
+}
+
+for (int i = 0; i < follow_case.na; i++) {
+    if (i % 2 == 0) {
+        follow_case.a[i] += 5;
+    }
+}
+
+return follow_case;}

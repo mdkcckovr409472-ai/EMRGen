@@ -1,0 +1,26 @@
+TestCase z19Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n < 1) {
+        
+        return follow_case;
+    }
+    
+    int min_val = follow_case.a[0];
+    for (int i = 1; i < follow_case.n; i++) {
+        if (follow_case.a[i] < min_val) {
+            min_val = follow_case.a[i];
+        }
+    }
+    
+    int idx = 0; 
+    if (follow_case.a[idx] > min_val) {
+        follow_case.a[idx] = min_val;
+    }
+    
+    return follow_case;
+}

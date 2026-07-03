@@ -1,0 +1,19 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* sorted_array = (int*)malloc(tf.n * sizeof(int));
+    if (!sorted_array) return tf; 
+    memcpy(sorted_array, tf.a, tf.n * sizeof(int));
+    
+    for (int i = 0; i < tf.n - 1; i++) {
+        for (int j = 0; j < tf.n - i - 1; j++) {
+            if (sorted_array[j] > sorted_array[j + 1]) {
+                int tmp = sorted_array[j];
+                sorted_array[j] = sorted_array[j + 1];
+                sorted_array[j + 1] = tmp;
+            }
+        }
+    }
+    tf.a = sorted_array;
+    return tf;
+}

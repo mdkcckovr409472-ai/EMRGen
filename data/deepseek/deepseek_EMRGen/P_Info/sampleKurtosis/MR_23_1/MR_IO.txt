@@ -1,0 +1,9 @@
+TestCase z23Change(TestCase t1) {
+TestCase follow_case = t1;
+
+if (follow_case.sampleVariance != 0.0) {
+    
+    follow_case.moment4 = follow_case.moment4 / M_PI;
+}
+
+return follow_case;}

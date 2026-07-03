@@ -1,0 +1,24 @@
+TestCase z8Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.n > 0 && t1.a != NULL) {
+        int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+        memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+        follow_case.a = follow_case_a;
+    } else {
+        follow_case.a = NULL;
+    }
+    
+    if (follow_case.n <= 0 || follow_case.a == NULL) {
+        
+        return follow_case;
+    }
+    
+    int idx = 0; 
+    if (follow_case.n > 1) {
+        idx = (idx + 1) % follow_case.n;
+    }
+    follow_case.a[idx] += 1;
+    
+    return follow_case;
+}

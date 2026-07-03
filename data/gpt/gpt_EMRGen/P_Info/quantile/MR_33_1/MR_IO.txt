@@ -1,0 +1,6 @@
+TestCase z33Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    follow_case.phi = follow_case.phi / 3.0;
+    return follow_case;
+}

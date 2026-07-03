@@ -1,0 +1,24 @@
+TestCase z34Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_elements = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_elements, t1.elements, t1.n * sizeof(double));
+    follow_case.elements = follow_case_elements;
+    
+    if (follow_case.n < 1) {
+        
+        return follow_case;
+    }
+
+    int start_index = follow_case.n / 2;
+    int new_length = follow_case.n - start_index;
+    double* new_elements = (double*)malloc(new_length * sizeof(double));
+    for (int i = 0; i < new_length; i++) {
+        new_elements[i] = follow_case.elements[start_index + i];
+    }
+    free(follow_case.elements);
+    follow_case.elements = new_elements;
+    follow_case.n = new_length;
+
+    return follow_case;
+}

@@ -1,0 +1,18 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_a = new int[tf.n];
+    for (int i = 0; i < tf.n; ++i) {
+        new_a[i] = tf.a[i];
+    }
+
+    for (int i = 0; i < tf.n; ++i) {
+        if (new_a[i] == 0) {
+            new_a[i] = 1;
+            break;
+        }
+    }
+
+    tf.a = new_a;
+    return tf;
+}

@@ -1,0 +1,6 @@
+TestCase z30Change(TestCase t1) {
+TestCase follow_case = t1;
+
+follow_case.lowerLim = follow_case.lowerLim + 1;
+
+return follow_case;}

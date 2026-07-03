@@ -1,0 +1,21 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc; 
+    if (tf.n <= 0 || tf.a == nullptr) return tf;
+
+    int* new_a = new int[tf.n];
+    for (int i = 0; i < tf.n; i++) {
+        new_a[i] = tf.a[i];
+    }
+
+    int max_val = new_a[0];
+    for (int i = 1; i < tf.n; i++) {
+        if (new_a[i] > max_val) {
+            max_val = new_a[i];
+        }
+    }
+
+    new_a[0] = max_val;
+    tf.a = new_a;
+
+    return tf;
+}

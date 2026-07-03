@@ -1,0 +1,40 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.z;
+    int n = tc.n;
+
+    double* Os = calculateAbsoluteDifferences(Ts, n);
+    if (Os == NULL && n > 0) {
+        
+        return 0;
+    }
+
+    TestCase Tf_case = change(tc);
+
+    double* Tf = Tf_case.z;
+    double* Of = calculateAbsoluteDifferences(Tf, n);
+    if (Of == NULL && n > 0) {
+        
+        free(Os);
+        if (Tf != tc.z) free(Tf);
+        return 0;
+    }
+
+    int is_valid = 1;
+    for (int i = 0; i < n; i++) {
+        
+        double diff = Os[i] - 2.0 * Of[i];
+        if (diff > 1e-9 || diff < -1e-9) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    free(Os);
+    free(Of);
+    if (Tf != tc.z) {
+        free(Tf);
+    }
+
+    return is_valid;
+}

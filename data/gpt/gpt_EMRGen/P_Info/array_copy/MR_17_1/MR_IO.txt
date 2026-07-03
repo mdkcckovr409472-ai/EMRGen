@@ -1,0 +1,26 @@
+TestCase z17Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.n > 0 && t1.a != NULL) {
+        int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+        memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+        follow_case.a = follow_case_a;
+    } else {
+        follow_case.a = NULL;
+    }
+    
+    if (follow_case.n <= 0 || follow_case.a == NULL) {
+        
+        return follow_case;
+    }
+
+    int random_index = 0;
+    
+    random_index = (unsigned long)follow_case.a[0] % follow_case.n;
+
+    int val = follow_case.a[random_index];
+    
+    follow_case.a[random_index] = val * val;
+
+    return follow_case;
+}

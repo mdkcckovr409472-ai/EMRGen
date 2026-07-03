@@ -1,0 +1,6 @@
+TestCase z46Change(TestCase t1) {
+TestCase follow_case = t1;
+
+follow_case.lowerLim = INT_MAX;
+
+return follow_case;}

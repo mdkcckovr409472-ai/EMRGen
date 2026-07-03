@@ -1,0 +1,23 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.elements;
+    int n = tc.n;
+    
+    double Os = max(Ts, n);
+    
+    TestCase Tf_case = change(tc);
+    
+    double Of = max(Tf_case.elements, Tf_case.n);
+    
+    int is_valid = 0;
+    if (Os == Of) {
+        is_valid = 1;
+    }
+    
+    if (Tf_case.elements != Ts) {
+        delete[] Tf_case.elements;
+        Tf_case.elements = nullptr;
+    }
+    
+    return is_valid;
+}

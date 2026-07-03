@@ -1,0 +1,19 @@
+TestCase z26Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_elements = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_elements, t1.elements, t1.n * sizeof(double));
+    follow_case.elements = follow_case_elements;
+    
+    if (follow_case.n > 0) {
+        
+        qsort(follow_case.elements, follow_case.n, sizeof(double), [](const void* a, const void* b) -> int {
+            double arg1 = *static_cast<const double*>(a);
+            double arg2 = *static_cast<const double*>(b);
+            if (arg1 < arg2) return -1;
+            if (arg1 > arg2) return 1;
+            return 0;
+        });
+    }
+
+    return follow_case;}

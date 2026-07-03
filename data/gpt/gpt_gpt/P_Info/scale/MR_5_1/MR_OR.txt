@@ -1,0 +1,25 @@
+int check(TestCase tc) {
+    
+    double val = tc.val;
+    double* arr = tc.arr;
+    int n = tc.n;
+
+    double* Os = scale(val, arr, n);
+
+    TestCase Tf_case = change(tc);
+    double* Tf_arr = Tf_case.arr;
+
+    double* Of = scale(Tf_case.val, Tf_arr, Tf_case.n);
+
+    int is_valid = 1;
+    for (int i = 0; i < n; i++) {
+        if (fabs(Of[i] - (Os[i] + val * 1.0)) > 1e-9) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    delete[] Tf_arr;
+
+    return is_valid;
+}

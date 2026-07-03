@@ -1,0 +1,21 @@
+TestCase z26Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.na * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.na * sizeof(int));
+    follow_case.a = follow_case_a;
+
+    if (follow_case.na < 2) {
+        return follow_case;
+    }
+
+    int i = 0; 
+    
+    for (int j = follow_case.na - 1; j > i + 1; --j) {
+        follow_case.a[j] = follow_case.a[j - 1];
+    }
+    
+    follow_case.a[i + 1] = follow_case.a[i];
+
+    return follow_case;
+}

@@ -1,0 +1,12 @@
+int check(TestCase tc) {
+    
+    double Os = kurtosis(tc.data, tc.n);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = kurtosis(Tf_case.data, Tf_case.n);
+
+    int is_valid = (fabs(Os - Of) < 1e-12) ? 1 : 0;
+
+    return is_valid;
+}

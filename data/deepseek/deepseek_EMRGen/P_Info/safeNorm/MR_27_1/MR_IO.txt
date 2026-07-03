@@ -1,0 +1,21 @@
+TestCase z27Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_v = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_v, t1.v, t1.n * sizeof(double));
+    follow_case.v = follow_case_v;
+    
+    if (follow_case.n > 0) {
+        
+        qsort(follow_case.v, follow_case.n, sizeof(double), 
+              [](const void* a, const void* b) -> int {
+                  double da = *(const double*)a;
+                  double db = *(const double*)b;
+                  if (da < db) return -1;
+                  if (da > db) return 1;
+                  return 0;
+              });
+    }
+    
+    return follow_case;
+}

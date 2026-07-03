@@ -1,0 +1,47 @@
+int check(TestCase tc) {
+    
+    double* x_s = tc.x;
+    double* y_s = new double[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        y_s[i] = tc.y[i];
+    }
+    int n = tc.n;
+
+    double* Os = computeDividedDifference1(x_s, y_s, n);
+    if (Os == nullptr) {
+        delete[] y_s;
+        return 0;
+    }
+    
+    double Os_copy[100];
+    for (int i = 0; i < n; i++) {
+        Os_copy[i] = Os[i];
+    }
+    delete[] y_s;
+
+    TestCase Tf_case = change(tc);
+
+    double* y_f = new double[Tf_case.n];
+    for (int i = 0; i < Tf_case.n; i++) {
+        y_f[i] = Tf_case.y[i];
+    }
+
+    double* Of = computeDividedDifference1(Tf_case.x, y_f, Tf_case.n);
+    if (Of == nullptr) {
+        delete[] y_f;
+        return 0;
+    }
+
+    int is_valid = 1;
+    const double epsilon = 1e-12;
+    for (int i = 0; i < n; i++) {
+        if (std::abs(Os_copy[i] - Of[i]) > epsilon) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    delete[] y_f;
+
+    return is_valid;
+}

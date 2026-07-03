@@ -1,0 +1,30 @@
+int check(TestCase tc) {
+    
+    int* Ts = tc.a;
+    int n = tc.n;
+
+    int* Os = bubble(Ts, n);
+
+    TestCase Tf_case = change(tc);
+
+    int* Of = bubble(Tf_case.a, Tf_case.n);
+
+    int is_valid = 0;
+    
+    int valid_flag = 1;
+    for (int i = 0; i < n; i++) {
+        if (!(Os[i] > Of[i])) {
+            valid_flag = 0;
+            break;
+        }
+    }
+    if (valid_flag) {
+        is_valid = 1;
+    }
+
+    free(Os);
+    free(Of);
+    free(Tf_case.a);
+
+    return is_valid;
+}

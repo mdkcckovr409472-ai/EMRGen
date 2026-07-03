@@ -1,0 +1,8 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    for (int i = tf.begin; i < tf.end; ++i) {
+        tf.work[i] += 0.5;
+    }
+    return tf;
+}

@@ -1,0 +1,35 @@
+int check(TestCase tc) {
+    
+    double* work_s = tc.work;
+    int begin = tc.begin;
+    int end = tc.end;
+    int pivot = tc.pivot;
+
+    int length = end - begin;
+    double* work_copy1 = new double[length];
+    for(int i = 0; i < length; ++i) {
+        work_copy1[i] = work_s[begin + i];
+    }
+
+    int Os = partition(work_copy1, 0, length, pivot - begin);
+
+    TestCase Tf_case = change(tc);
+
+    double* work_copy2 = new double[length];
+    for(int i = 0; i < length; ++i) {
+        work_copy2[i] = Tf_case.work[begin + i];
+    }
+
+    int Of = partition(work_copy2, 0, length, pivot - begin);
+
+    delete[] work_copy1;
+    delete[] work_copy2;
+
+    for(int i = tf.begin; i < tf.end; ++i) {
+        tc.work[i] -= 1.0;
+    }
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    return is_valid;
+}

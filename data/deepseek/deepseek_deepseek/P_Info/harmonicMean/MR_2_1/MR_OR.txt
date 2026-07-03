@@ -1,0 +1,23 @@
+int check(TestCase tc) {
+    
+    double* Ts_data = tc.data;
+    int Ts_n = tc.n;
+
+    double Os = harmonicMean(Ts_data, Ts_n);
+
+    TestCase Tf_case = change(tc);
+
+    double* Tf_data = Tf_case.data;
+    int Tf_n = Tf_case.n;
+    double Of = harmonicMean(Tf_data, Tf_n);
+
+    int is_valid = 0;
+    const double EPSILON = 1e-9;
+    if (std::abs(Os - Of) < EPSILON) {
+        is_valid = 1;
+    }
+
+    delete[] Tf_case.data;
+
+    return is_valid;
+}

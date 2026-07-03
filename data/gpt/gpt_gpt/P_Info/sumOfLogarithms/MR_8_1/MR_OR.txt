@@ -1,0 +1,17 @@
+int check(TestCase tc) {
+    double Os = 0.0, Of = 0.0;
+
+    Os = sumOfLogarithms(tc.elements, tc.n);
+
+    TestCase Tf_case = change(tc);
+
+    Of = sumOfLogarithms(Tf_case.elements, Tf_case.n);
+
+    int is_valid = (Of < Os) ? 1 : 0;
+
+    if (Tf_case.elements != tc.elements) {
+        delete[] Tf_case.elements;
+    }
+
+    return is_valid;
+}

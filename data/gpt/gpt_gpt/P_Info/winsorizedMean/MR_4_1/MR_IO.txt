@@ -1,0 +1,14 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    double* sortedElements = new double[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        sortedElements[i] = tc.elements[i];
+    }
+
+    std::sort(sortedElements, sortedElements + tc.n);
+
+    tf.elements = sortedElements;
+
+    return tf;
+}

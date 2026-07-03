@@ -1,0 +1,17 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    int j = 0; 
+    if (tf.n > j) {
+        
+        int* new_a = new int[tf.n];
+        
+        for (int i = 0; i < tf.n; i++) {
+            new_a[i] = tf.a[i];
+        }
+        
+        new_a[j] = tf.lowerLim - 1;
+        
+        tf.a = new_a;
+    }
+    return tf;
+}

@@ -1,0 +1,18 @@
+int check(TestCase tc) {
+    
+    int* a_s = tc.a;
+    int n = tc.n;
+    
+    double Os = geometric_mean(a_s, n);
+
+    TestCase Tf_case = change(tc);
+    int* a_f = Tf_case.a;
+    double Of = geometric_mean(a_f, n);
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    if (a_f != a_s) {
+        delete[] a_f;
+    }
+    return is_valid;
+}

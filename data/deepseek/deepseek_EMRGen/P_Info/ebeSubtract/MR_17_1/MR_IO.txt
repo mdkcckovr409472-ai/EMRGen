@@ -1,0 +1,17 @@
+TestCase z17Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_a = (double*)malloc(t1.n1 * sizeof(double));
+    memcpy(follow_case_a, t1.a, t1.n1 * sizeof(double));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n1 <= 0) {
+        
+        return follow_case;
+    }
+
+    int random_index = rand() % follow_case.n1;
+    
+    follow_case.a[random_index] = DBL_MAX;
+
+    return follow_case;}

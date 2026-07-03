@@ -1,0 +1,18 @@
+TestResult z1runTest(int test_case_id) { 
+    TestCase follow_case = z1Change(test_cases[test_case_id]);
+    
+    int source = partition(test_cases[test_case_id].work, test_cases[test_case_id].begin, test_cases[test_case_id].end, test_cases[test_case_id].pivot); 
+    
+    int follow = partition(follow_case.work, follow_case.begin, follow_case.end, follow_case.pivot);
+    
+    int** memory_list = (int**)malloc(1 * sizeof(int*));
+    
+    TestResult test_result;
+    test_result.memory_to_free = memory_list;
+    test_result.memory_count = 1;
+    
+    test_result.result2 = follow; 
+    test_result.result1 = source; 
+    
+    return test_result; 
+}

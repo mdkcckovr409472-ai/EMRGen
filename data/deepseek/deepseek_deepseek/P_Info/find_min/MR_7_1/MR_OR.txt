@@ -1,0 +1,22 @@
+int check(TestCase tc) {
+    
+    int* Ts_a = tc.a;
+    int Ts_n = tc.n;
+    
+    int Os = find_min(Ts_a, Ts_n);
+    
+    TestCase Tf_case = change(tc);
+    
+    int* Tf_a = Tf_case.a;
+    int Tf_n = Tf_case.n;
+    int Of = find_min(Tf_a, Tf_n);
+    
+    int is_valid = 0;
+    if (Os == Of) {
+        is_valid = 1;
+    }
+    
+    delete[] Tf_case.a;
+    
+    return is_valid;
+}

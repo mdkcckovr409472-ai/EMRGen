@@ -1,0 +1,36 @@
+#include <cmath>
+#include <cstddef>
+
+int z9check(double result1, double result2) {
+    
+    if (result1 == 0.0) {
+        return 0; 
+    }
+
+    if (std::isnan(result1) || std::isnan(result2)) {
+        return 0;
+    }
+
+    if (std::isinf(result1) || std::isinf(result2)) {
+        
+        double remainder = std::fmod(result2, result1);
+        
+        if (remainder == 0.0) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    double remainder = std::fmod(result2, result1);
+
+    double epsilon = 1e-5;
+    
+    double tol = epsilon * std::max(1.0, std::max(std::fabs(result1), std::fabs(result2)));
+
+    if (std::fabs(remainder) <= tol) {
+        return 1;
+    } else {
+        return 0;
+    }
+}

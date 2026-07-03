@@ -1,0 +1,9 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int i = 0;
+    if (tf.n > i) {
+        tf.a[i] = tf.b[i];
+    }
+    return tf;
+}

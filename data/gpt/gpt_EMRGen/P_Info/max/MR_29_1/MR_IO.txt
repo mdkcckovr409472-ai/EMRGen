@@ -1,0 +1,24 @@
+TestCase z29Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_elements = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_elements, t1.elements, t1.n * sizeof(double));
+    follow_case.elements = follow_case_elements;
+    
+    if (follow_case.n == 0) {
+        return follow_case;
+    }
+
+    std::vector<double> temp(follow_case.elements, follow_case.elements + follow_case.n);
+    std::sort(temp.begin(), temp.end());
+    double median;
+    if (follow_case.n % 2 == 1) {
+        median = temp[follow_case.n / 2];
+    } else {
+        
+        median = (temp[follow_case.n / 2 - 1] + temp[follow_case.n / 2]) / 2.0;
+    }
+    follow_case.elements[follow_case.n - 1] = median;
+
+    return follow_case;
+}

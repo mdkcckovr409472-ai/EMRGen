@@ -1,0 +1,22 @@
+int check(TestCase tc) {
+    
+    double* x_s = tc.x;
+    double* y_s = tc.y;
+    int nx_s = tc.nx;
+    int ny_s = tc.ny;
+
+    bool Os = equals(x_s, y_s, nx_s, ny_s);
+
+    TestCase Tf_case = change(tc);
+
+    double* x_f = Tf_case.x;
+    double* y_f = Tf_case.y;
+    int nx_f = Tf_case.nx;
+    int ny_f = Tf_case.ny;
+
+    bool Of = equals(x_f, y_f, nx_f, ny_f);
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    return is_valid;
+}

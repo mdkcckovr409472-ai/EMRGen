@@ -1,0 +1,22 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+
+    double* new_data1 = new double[tc.n1];
+    for (int i = 0; i < tc.n1; i++) {
+        new_data1[i] = tc.data1[i];
+    }
+
+    for (int i = 0; i < tc.n1 - 1; i++) {
+        for (int j = i + 1; j < tc.n1; j++) {
+            if (new_data1[i] < new_data1[j]) {
+                double temp = new_data1[i];
+                new_data1[i] = new_data1[j];
+                new_data1[j] = temp;
+            }
+        }
+    }
+
+    tf.data1 = new_data1;
+
+    return tf;
+}

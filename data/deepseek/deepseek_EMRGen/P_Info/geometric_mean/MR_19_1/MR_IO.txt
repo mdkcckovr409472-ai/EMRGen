@@ -1,0 +1,19 @@
+TestCase z19Change(TestCase t1) {
+TestCase follow_case = t1;
+
+int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+follow_case.a = follow_case_a;
+
+if (follow_case.n > 0) {
+    
+    qsort(follow_case.a, follow_case.n, sizeof(int), [](const void* a, const void* b) -> int {
+        int int_a = *((int*)a);
+        int int_b = *((int*)b);
+        if (int_a < int_b) return 1;
+        if (int_a > int_b) return -1;
+        return 0;
+    });
+}
+
+return follow_case;}

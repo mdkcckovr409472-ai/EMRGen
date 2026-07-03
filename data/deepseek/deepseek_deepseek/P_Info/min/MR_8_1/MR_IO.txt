@@ -1,0 +1,15 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    tf.elements = new double[tc.n];
+    for (int i = 0; i < tc.n; ++i) {
+        tf.elements[i] = tc.elements[i];
+    }
+    
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    for (int i = tf.n - 1; i > 0; --i) {
+        int j = std::rand() % (i + 1);
+        std::swap(tf.elements[i], tf.elements[j]);
+    }
+    return tf;
+}

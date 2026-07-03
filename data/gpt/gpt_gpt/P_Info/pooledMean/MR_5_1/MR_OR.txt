@@ -1,0 +1,16 @@
+int check(TestCase tc) {
+    
+    double Os = pooledMean(tc.data1, tc.data2, tc.n1, tc.n2);
+
+    TestCase Tf = change(tc);
+
+    double Of = pooledMean(Tf.data1, Tf.data2, Tf.n1, Tf.n2);
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    if (Tf.data1 != tc.data1) {
+        delete[] Tf.data1;
+    }
+
+    return is_valid;
+}

@@ -1,0 +1,10 @@
+TestCase z3Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_arr = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_arr, t1.arr, t1.n * sizeof(double));
+    follow_case.arr = follow_case_arr;
+    
+    follow_case.val = follow_case.val * 2.0;
+    
+    return follow_case;}

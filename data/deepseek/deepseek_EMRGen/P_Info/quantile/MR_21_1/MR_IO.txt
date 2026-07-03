@@ -1,0 +1,18 @@
+TestCase z21Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_sortedElements = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_sortedElements, t1.sortedElements, t1.n * sizeof(double));
+follow_case.sortedElements = follow_case_sortedElements;
+
+if (follow_case.n > 0) {
+    
+    for (int i = 0; i < follow_case.n; i++) {
+        
+        if (follow_case.sortedElements[i] > 0) {
+            follow_case.sortedElements[i] = log(follow_case.sortedElements[i]);
+        }
+    }
+}
+
+return follow_case;}

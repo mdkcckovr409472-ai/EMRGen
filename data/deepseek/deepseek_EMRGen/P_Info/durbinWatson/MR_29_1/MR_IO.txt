@@ -1,0 +1,22 @@
+TestCase z29Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_elements = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_elements, t1.elements, t1.n * sizeof(double));
+follow_case.elements = follow_case_elements;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+int new_size = follow_case.n / 2 + 1;
+double* new_elements = (double*)malloc(new_size * sizeof(double));
+for (int i = 0; i < new_size; i++) {
+    new_elements[i] = follow_case.elements[i];
+}
+free(follow_case.elements);
+follow_case.elements = new_elements;
+follow_case.n = new_size;
+
+return follow_case;}

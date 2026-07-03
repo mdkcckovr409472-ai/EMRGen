@@ -1,0 +1,25 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_a = new int[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        new_a[i] = tc.a[i];
+    }
+    int idx_to_change = -1;
+    for (int i = 0; i < tc.n; i++) {
+        if (new_a[i] == tc.b[i]) {
+            idx_to_change = i;
+            break;
+        }
+    }
+    
+    if (idx_to_change != -1) {
+        
+        new_a[idx_to_change] = tc.b[idx_to_change] + 1;
+    } else {
+        
+    }
+    tf.a = new_a;
+    
+    return tf;
+}

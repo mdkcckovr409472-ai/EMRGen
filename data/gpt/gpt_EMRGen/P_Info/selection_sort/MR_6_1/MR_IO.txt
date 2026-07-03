@@ -1,0 +1,14 @@
+TestCase z6Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_list = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_list, t1.list, t1.n * sizeof(int));
+    follow_case.list = follow_case_list;
+    
+    if (follow_case.n > 0) {
+        int idx = rand() % follow_case.n;  
+        follow_case.list[idx] -= 1;        
+    }
+    
+    return follow_case;
+}

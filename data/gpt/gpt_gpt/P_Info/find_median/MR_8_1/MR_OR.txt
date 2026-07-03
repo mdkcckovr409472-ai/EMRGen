@@ -1,0 +1,25 @@
+int check(TestCase tc) {
+    if (tc.n <= 0 || tc.a == nullptr) return 0;
+
+    int* originalCopy = new int[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        originalCopy[i] = tc.a[i];
+    }
+    double Os = find_median(originalCopy, tc.n);
+    delete[] originalCopy;
+
+    TestCase Tf_case = change(tc);
+
+    int* followupCopy = new int[Tf_case.n];
+    for (int i = 0; i < Tf_case.n; i++) {
+        followupCopy[i] = Tf_case.a[i];
+    }
+    double Of = find_median(followupCopy, Tf_case.n);
+    delete[] followupCopy;
+
+    int is_valid = 0;
+    if (Of <= Os) {
+        is_valid = 1;
+    }
+    return is_valid;
+}

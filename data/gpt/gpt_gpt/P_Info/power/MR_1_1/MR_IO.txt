@@ -1,0 +1,7 @@
+TestCase change(TestCase tc) {
+    
+    for (int i = 0; i < tc.n; i++) {
+        tc.data[i] = 2.0 * tc.data[i];
+    }
+    return tc;
+}

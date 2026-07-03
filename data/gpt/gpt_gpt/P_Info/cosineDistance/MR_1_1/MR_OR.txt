@@ -1,0 +1,20 @@
+int check(TestCase tc) {
+    
+    double* p1_s = tc.p1;
+    double* p2_s = tc.p2;
+    int n_s = tc.n;
+
+    double Os = cosineDistance(p1_s, p2_s, n_s);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = cosineDistance(Tf_case.p1, Tf_case.p2, Tf_case.n);
+
+    int is_valid = (Os != Of) ? 1 : 0;
+
+    if (Tf_case.p1 != tc.p1) {
+        delete[] Tf_case.p1;
+    }
+
+    return is_valid;
+}

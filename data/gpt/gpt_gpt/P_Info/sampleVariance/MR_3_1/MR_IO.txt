@@ -1,0 +1,19 @@
+TestCase change(TestCase tc) {
+    
+    double* arr = tc.elements;
+    int size = tc.n;
+    
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - 1 - i; j++) {
+            if (arr[j] < arr[j + 1]) {
+                double tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
+        }
+    }
+    
+    TestCase tf = tc;
+    
+    return tf;
+}

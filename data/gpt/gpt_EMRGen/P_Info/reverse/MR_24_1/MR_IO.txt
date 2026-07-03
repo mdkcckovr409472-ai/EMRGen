@@ -1,0 +1,32 @@
+TestCase z24Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n < 2) {
+        
+        return follow_case;
+    }
+    
+    int start = rand() % follow_case.n;
+    int end = rand() % follow_case.n;
+    if (start > end) {
+        int tmp = start;
+        start = end;
+        end = tmp;
+    }
+    
+    for (int i = start + 1; i <= end; ++i) {
+        int key = follow_case.a[i];
+        int j = i - 1;
+        while (j >= start && follow_case.a[j] > key) {
+            follow_case.a[j + 1] = follow_case.a[j];
+            j--;
+        }
+        follow_case.a[j + 1] = key;
+    }
+    
+    return follow_case;
+}

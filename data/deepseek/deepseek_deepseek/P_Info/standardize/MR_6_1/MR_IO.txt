@@ -1,0 +1,13 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    double k = 10.0; 
+    tf.data = (double*)malloc(tf.n * sizeof(double));
+    if (tf.data == nullptr) {
+        
+        return tf;
+    }
+    for (int i = 0; i < tf.n; i++) {
+        tf.data[i] = tc.data[i] + k;
+    }
+    return tf;
+}

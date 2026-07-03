@@ -1,0 +1,30 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.work;
+    int begin = tc.begin;
+    int end = tc.end;
+    int pivot = tc.pivot;
+
+    int Os = partition(Ts, begin, end, pivot);
+
+    TestCase Tf_case = tc;
+
+    int size = end - begin;
+    double* Tf_work = new double[size];
+    for (int i = 0; i < size; ++i) {
+        Tf_work[i] = Ts[begin + i] + 0.5;  
+    }
+    Tf_case.work = Tf_work;
+    Tf_case.begin = 0;
+    Tf_case.end = size;
+    
+    Tf_case.pivot = pivot - begin;
+
+    int Of = partition(Tf_case.work, Tf_case.begin, Tf_case.end, Tf_case.pivot);
+
+    int is_valid = (Os == Of) ? 1 : 0;
+
+    delete[] Tf_work;
+
+    return is_valid;
+}

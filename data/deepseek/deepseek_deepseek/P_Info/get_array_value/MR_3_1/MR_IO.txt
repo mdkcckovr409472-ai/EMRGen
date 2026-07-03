@@ -1,0 +1,6 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    int c = 10; 
+    tf.a[tf.k - 1] += c;
+    return tf;
+}

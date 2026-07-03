@@ -1,0 +1,26 @@
+TestCase z27Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_elements = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_elements, t1.elements, t1.n * sizeof(double));
+    follow_case.elements = follow_case_elements;
+    
+    if (follow_case.n <= 0) {
+        
+        return follow_case;
+    }
+    
+    double min_val = follow_case.elements[0];
+    for (int i = 1; i < follow_case.n; i++) {
+        if (follow_case.elements[i] < min_val) {
+            min_val = follow_case.elements[i];
+        }
+    }
+    
+    srand(time(NULL)); 
+    int random_index = rand() % follow_case.n; 
+    
+    follow_case.elements[random_index] = min_val;
+    
+    return follow_case;
+}

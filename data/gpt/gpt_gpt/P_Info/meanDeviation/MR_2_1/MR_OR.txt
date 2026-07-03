@@ -1,0 +1,23 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.elements;
+    int n = tc.n;
+    double mean = tc.mean;
+
+    double Os = meanDeviation(Ts, mean, n);
+
+    TestCase Tf_case = change(tc);
+
+    double* Tf = Tf_case.elements;
+    double Of = meanDeviation(Tf, mean, n);
+
+    const double EPSILON = 1e-12;
+    int is_valid = (fabs(Os - Of) < EPSILON) ? 1 : 0;
+
+    if (Tf_case.elements != tc.elements) {
+        delete[] Tf_case.elements;
+        Tf_case.elements = nullptr;
+    }
+
+    return is_valid;
+}

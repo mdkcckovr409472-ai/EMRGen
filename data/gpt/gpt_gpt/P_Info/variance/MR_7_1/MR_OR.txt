@@ -1,0 +1,20 @@
+int check(TestCase tc) {
+    
+    double* x_src = tc.x;
+    int n = tc.n;
+
+    double Os = variance(x_src, n);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = variance(Tf_case.x, Tf_case.n);
+
+    int is_valid = 0;
+    if (Os == Of) {
+        is_valid = 1;
+    }
+
+    delete[] Tf_case.x;
+
+    return is_valid;
+}

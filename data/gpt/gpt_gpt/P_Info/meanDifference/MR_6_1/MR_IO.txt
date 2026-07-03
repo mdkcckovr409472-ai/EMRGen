@@ -1,0 +1,13 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    tf.sample1 = new double[tc.n];
+    
+    for (int i = 0; i < tc.n; ++i) {
+        tf.sample1[i] = tc.sample1[i];
+    }
+    
+    tf.sample1[0] = std::numeric_limits<double>::max();
+    
+    return tf;
+}

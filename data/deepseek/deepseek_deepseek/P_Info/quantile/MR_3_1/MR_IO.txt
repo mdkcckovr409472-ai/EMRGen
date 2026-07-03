@@ -1,0 +1,10 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    double k = 1.0; 
+    if (tf.sortedElements != nullptr && tf.n > 0) {
+        for (int i = 0; i < tf.n; ++i) {
+            tf.sortedElements[i] += k;
+        }
+    }
+    return tf;
+}

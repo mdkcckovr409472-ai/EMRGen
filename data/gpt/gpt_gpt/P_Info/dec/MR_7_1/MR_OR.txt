@@ -1,0 +1,27 @@
+int check(TestCase tc) {
+    
+    int* Os = dec(tc.array1, tc.array2, tc.n);
+
+    TestCase Tf = change(tc);
+
+    int* Of = dec(Tf.array1, Tf.array2, Tf.n);
+
+    long long sum_Os = 0;
+    long long sum_Of = 0;
+
+    for (int i = 0; i < tc.n; i++) {
+        sum_Os += Os[i];
+        sum_Of += Of[i];
+    }
+
+    int is_valid = 0;
+    if (sum_Of == sum_Os - tc.n) {
+        is_valid = 1;
+    }
+
+    free(Os);
+    free(Of);
+    free(Tf.array2);
+
+    return is_valid;
+}

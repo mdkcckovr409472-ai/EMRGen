@@ -1,0 +1,5 @@
+TestCase z40Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    follow_case.lowerLim = (follow_case.upperLim + t1.lowerLim) / 2;
+    return follow_case;}

@@ -1,0 +1,21 @@
+int check(TestCase tc) {
+    
+    double Os = weightedRMS(tc.data, tc.weights, tc.n);
+    
+    TestCase Tf_case = change(tc);
+    
+    double Of = weightedRMS(Tf_case.data, Tf_case.weights, Tf_case.n);
+    
+    int is_valid = 0;
+    
+    const double epsilon = 1e-9;
+    if (fabs(Os - Of) < epsilon) {
+        is_valid = 1;
+    }
+    
+    if (Tf_case.weights != nullptr && Tf_case.weights != tc.weights) {
+        delete[] Tf_case.weights;
+    }
+    
+    return is_valid;
+}

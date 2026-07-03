@@ -1,0 +1,47 @@
+TestCase z18Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.n > 0) {
+        int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+        memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+        follow_case.a = follow_case_a;
+    }
+    
+    if (follow_case.n < 1) {
+        
+        return follow_case;
+    }
+
+    int idx = 0;
+    if (follow_case.n > 1) {
+        
+        idx = (follow_case.a[0] + follow_case.n) % follow_case.n;
+    }
+    else {
+        idx = 0;
+    }
+
+    int val = follow_case.a[idx];
+    if (val >= 0) {
+        
+        int low = 0, high = val, mid;
+        while (low <= high) {
+            mid = (low + high) / 2;
+            int mid_sq = mid * mid;
+            if (mid_sq == val) {
+                follow_case.a[idx] = mid;
+                goto done_sqrt;
+            }
+            else if (mid_sq < val) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+        follow_case.a[idx] = high; 
+    }
+
+done_sqrt:
+    return follow_case;
+}

@@ -1,0 +1,33 @@
+int check(TestCase tc) {
+    
+    int* Ts = tc.a;
+    int k = tc.k;
+    int n = tc.n;
+
+    int* Os = set_min_val(Ts, k, n);
+    if (!Os) return 0;
+
+    TestCase Tf = change(tc);
+
+    int* Tf_a = Tf.a;
+    int* Of = set_min_val(Tf_a, k, n);
+    if (!Of) {
+        free(Os);
+        if (Tf_a != Ts) free(Tf_a);
+        return 0;
+    }
+
+    int is_valid = 1;
+    for (int i = 0; i < n; ++i) {
+        if (Os[i] > Of[i]) {
+            is_valid = 0;
+            break;
+        }
+    }
+
+    free(Os);
+    free(Of);
+    if (Tf_a != Ts) free(Tf_a);
+
+    return is_valid;
+}

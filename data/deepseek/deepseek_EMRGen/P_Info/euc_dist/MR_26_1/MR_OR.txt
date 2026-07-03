@@ -1,0 +1,26 @@
+#include <cmath>
+#include <cfloat>
+
+int z26check(double result1, double result2) {
+    
+    if (std::isnan(result1) || std::isnan(result2)) return 0;
+    
+    if (std::isinf(result1) || std::isinf(result2)) {
+        
+        if (result1 <= result2) return 1;
+        else return 0;
+    }
+    
+    double epsilon = 1e-5;
+    
+    double A = result1;
+    double B = result2;
+    
+    double tol = epsilon * fmax(1.0, fmax(fabs(A), fabs(B)));
+    
+    if (A > B + tol) {
+        return 0;
+    }
+    
+    return 1;
+}

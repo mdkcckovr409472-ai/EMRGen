@@ -1,0 +1,31 @@
+TestCase z13Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_v = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_v, t1.v, t1.n * sizeof(double));
+    follow_case.v = follow_case_v;
+    
+    if (follow_case.n < 2) {
+        return follow_case;
+    }
+    
+    int i = rand() % follow_case.n;
+    int j = rand() % follow_case.n;
+    if (i > j) {
+        int tmp = i;
+        i = j;
+        j = tmp;
+    }
+    
+    int left = i;
+    int right = j;
+    while (left < right) {
+        double temp = follow_case.v[left];
+        follow_case.v[left] = follow_case.v[right];
+        follow_case.v[right] = temp;
+        ++left;
+        --right;
+    }
+    
+    return follow_case;
+}

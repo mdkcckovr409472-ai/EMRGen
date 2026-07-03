@@ -1,0 +1,15 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    if (tf.n % 2 == 1 && tf.data != nullptr) {
+        int mid = tf.n / 2;
+        
+        double* new_data = (double*)malloc(tf.n * sizeof(double));
+        if (new_data != nullptr) {
+            memcpy(new_data, tf.data, tf.n * sizeof(double));
+            new_data[mid] = 0.0; 
+            tf.data = new_data;
+        }
+        
+    }
+    return tf;
+}

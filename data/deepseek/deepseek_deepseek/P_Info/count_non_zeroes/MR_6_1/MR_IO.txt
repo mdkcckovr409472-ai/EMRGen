@@ -1,0 +1,18 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* shuffled_array = new int[tc.n];
+    
+    for (int i = 0; i < tc.n; i++) {
+        shuffled_array[i] = tc.a[i];
+    }
+    
+    std::srand(std::time(0)); 
+    for (int i = tc.n - 1; i > 0; i--) {
+        int j = std::rand() % (i + 1);
+        std::swap(shuffled_array[i], shuffled_array[j]);
+    }
+    tf.a = shuffled_array;
+    
+    return tf;
+}

@@ -1,0 +1,10 @@
+TestCase z71Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (follow_case.upperLim >= 0) {
+        
+        follow_case.upperLim = (int)sqrt((double)follow_case.upperLim);
+    }
+    
+    return follow_case;
+}

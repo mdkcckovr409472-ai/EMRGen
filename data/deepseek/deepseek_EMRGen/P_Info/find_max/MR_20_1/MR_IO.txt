@@ -1,0 +1,28 @@
+TestCase z20Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n <= 0) {
+        
+        return follow_case;
+    }
+
+    int start_index = follow_case.n / 2; 
+    
+    int new_length = follow_case.n - start_index;
+    
+    int* new_array = (int*)malloc(new_length * sizeof(int));
+    
+    for (int i = 0; i < new_length; i++) {
+        new_array[i] = follow_case.a[start_index + i];
+    }
+    
+    free(follow_case.a);
+    
+    follow_case.a = new_array;
+    follow_case.n = new_length;
+
+    return follow_case;}

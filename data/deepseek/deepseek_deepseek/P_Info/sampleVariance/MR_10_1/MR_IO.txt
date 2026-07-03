@@ -1,0 +1,11 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    for (int i = tf.n - 1; i > 0; --i) {
+        int j = rand() % (i + 1);
+        double temp = tf.elements[i];
+        tf.elements[i] = tf.elements[j];
+        tf.elements[j] = temp;
+    }
+    return tf;
+}

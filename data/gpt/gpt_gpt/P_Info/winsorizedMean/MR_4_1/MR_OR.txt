@@ -1,0 +1,24 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.elements;
+    int left = tc.left;
+    int right = tc.right;
+    int n = tc.n;
+
+    double Os = winsorizedMean(Ts, left, right, n);
+
+    TestCase Tf_case = change(tc);
+    double* Tf = Tf_case.elements;
+
+    double Of = winsorizedMean(Tf, Tf_case.left, Tf_case.right, Tf_case.n);
+
+    const double epsilon = 1e-12;
+    int is_valid = (std::abs(Os - Of) <= epsilon) ? 1 : 0;
+
+    if (Tf != Ts) {
+        delete[] Tf;
+        Tf_case.elements = nullptr;
+    }
+
+    return is_valid;
+}

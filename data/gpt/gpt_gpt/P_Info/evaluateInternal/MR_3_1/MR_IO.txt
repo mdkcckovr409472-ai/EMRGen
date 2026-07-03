@@ -1,0 +1,27 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    double* new_y = new double[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        new_y[i] = tc.y[i];
+    }
+    
+    int nearest = 0;
+    double min_dist = INFINITY;
+    for (int i = 0; i < tc.n; i++) {
+        double dist = abs(tc.z - tc.x[i]);
+        if (dist < min_dist) {
+            nearest = i;
+            min_dist = dist;
+        }
+    }
+    
+    double max_val = new_y[0];
+    for (int i = 1; i < tc.n; i++) {
+        if (new_y[i] > max_val) max_val = new_y[i];
+    }
+    
+    new_y[nearest] = max_val;
+    tf.y = new_y;
+    return tf;
+}

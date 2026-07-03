@@ -1,0 +1,23 @@
+TestCase z47Change(TestCase t1) {
+TestCase follow_case = t1;
+
+double* follow_case_observed = (double*)malloc(t1.n * sizeof(double));
+memcpy(follow_case_observed, t1.observed, t1.n * sizeof(double));
+follow_case.observed = follow_case_observed;
+
+if (follow_case.n < 2) {
+    
+    return follow_case;
+}
+
+int left = 0;
+int right = follow_case.n - 1;
+while (left < right) {
+    double temp = follow_case.observed[left];
+    follow_case.observed[left] = follow_case.observed[right];
+    follow_case.observed[right] = temp;
+    left++;
+    right--;
+}
+
+return follow_case;}

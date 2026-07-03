@@ -1,0 +1,21 @@
+TestCase change(TestCase tc) {
+    
+    double min_val = tc.observed[0];
+    for (int i = 1; i < tc.n; i++) {
+        if (tc.observed[i] < min_val) {
+            min_val = tc.observed[i];
+        }
+    }
+    
+    double* newObserved = new double[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        newObserved[i] = tc.observed[i];
+    }
+    newObserved[tc.n - 1] = min_val;
+    
+    TestCase tf;
+    tf.expected = tc.expected;
+    tf.n = tc.n;
+    tf.observed = newObserved;
+    return tf;
+}

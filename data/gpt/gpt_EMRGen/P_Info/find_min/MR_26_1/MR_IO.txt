@@ -1,0 +1,33 @@
+TestCase z26Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n == 0) {
+        return follow_case;
+    }
+    
+    int k = rand() % follow_case.n;  
+    if (k > 0) {
+        
+        auto reverse_segment = [&](int start, int end) {
+            while (start < end) {
+                int tmp = follow_case.a[start];
+                follow_case.a[start] = follow_case.a[end];
+                follow_case.a[end] = tmp;
+                ++start;
+                --end;
+            }
+        };
+        
+        reverse_segment(0, follow_case.n - 1);
+        
+        reverse_segment(0, k - 1);
+        
+        reverse_segment(k, follow_case.n - 1);
+    }
+    
+    return follow_case;
+}

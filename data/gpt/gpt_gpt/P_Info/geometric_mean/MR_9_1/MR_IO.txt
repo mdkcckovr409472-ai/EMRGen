@@ -1,0 +1,24 @@
+TestCase change(TestCase tc) {
+    
+    TestCase tf;
+    tf.n = tc.n;
+    if (tc.n > 0) {
+        tf.a = new int[tc.n];
+        for (int i = 0; i < tc.n; i++) {
+            tf.a[i] = tc.a[i];
+        }
+        
+        int min_val = tf.a[0];
+        for (int i = 1; i < tf.n; i++) {
+            if (tf.a[i] < min_val) {
+                min_val = tf.a[i];
+            }
+        }
+        
+        tf.a[tf.n - 1] = min_val;
+    } else {
+        
+        tf.a = nullptr;
+    }
+    return tf;
+}

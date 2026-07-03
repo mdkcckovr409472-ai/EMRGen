@@ -1,0 +1,6 @@
+TestCase change(TestCase tc) {
+    
+    TestCase tf = tc;
+    tf.lowerLim = tc.lowerLim + 1;
+    return tf;
+}

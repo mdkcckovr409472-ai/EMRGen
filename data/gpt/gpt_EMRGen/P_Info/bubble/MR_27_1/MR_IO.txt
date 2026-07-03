@@ -1,0 +1,27 @@
+TestCase z27Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+    memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+    follow_case.a = follow_case_a;
+    
+    if (follow_case.n < 2) {
+        
+        return follow_case;
+    }
+    
+    int k = rand() % (follow_case.n - 1) + 1;  
+    int* temp = (int*)malloc(follow_case.n * sizeof(int));
+    if (temp == nullptr) {
+        
+        return follow_case;
+    }
+    for (int i = 0; i < follow_case.n; ++i) {
+        int srcIdx = (i + k) % follow_case.n;
+        temp[i] = follow_case.a[srcIdx];
+    }
+    memcpy(follow_case.a, temp, follow_case.n * sizeof(int));
+    free(temp);
+    
+    return follow_case;
+}

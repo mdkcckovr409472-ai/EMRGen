@@ -1,0 +1,24 @@
+int check(TestCase tc) {
+    
+    double* expected_s = tc.expected;
+    double* observed_s = tc.observed;
+    int n = tc.n;
+
+    double Os = g(expected_s, observed_s, n);
+
+    TestCase Tf_case = change(tc);
+
+    double Of = g(Tf_case.expected, observed_s, n);
+
+    double tolerance = 1e-6;
+    int is_valid = 0;
+    if (fabs(Os - Of) <= tolerance) {
+        is_valid = 1;
+    }
+
+    if (Tf_case.expected != tc.expected) {
+        delete[] Tf_case.expected;
+    }
+
+    return is_valid;
+}

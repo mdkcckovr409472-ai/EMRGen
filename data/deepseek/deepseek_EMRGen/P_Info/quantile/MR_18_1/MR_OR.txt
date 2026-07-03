@@ -1,0 +1,31 @@
+#include <cmath>
+#include <cstddef>
+
+int z18check(double result1, double result2) {
+    
+    double A = result1;
+    double B = result2;
+
+    if (std::isnan(A) || std::isnan(B)) {
+        return 0;
+    }
+
+    if (std::isinf(A) || std::isinf(B)) {
+        
+        if (A <= B) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    const double epsilon = 1e-5;
+    
+    double tol = epsilon * std::fmax(1.0, std::fmax(std::fabs(A), std::fabs(B)));
+
+    if (A > B + tol) {
+        return 0;
+    }
+
+    return 1;
+}

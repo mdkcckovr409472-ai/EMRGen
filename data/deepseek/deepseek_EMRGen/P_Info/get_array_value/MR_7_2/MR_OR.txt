@@ -1,0 +1,8 @@
+int z7check(int result1, int result2) {
+    
+    if (!(result2 == result1 * result1)) {
+        return 0;
+    }
+
+    return 1;
+}

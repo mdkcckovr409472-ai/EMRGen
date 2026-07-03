@@ -1,0 +1,18 @@
+TestResult z13runTest(int test_case_id) { 
+    TestCase follow_case = z13Change(test_cases[test_case_id]);
+    
+    double source = quantile(test_cases[test_case_id].sortedElements, test_cases[test_case_id].phi, test_cases[test_case_id].n); 
+    
+    double follow = quantile(follow_case.sortedElements, follow_case.phi, follow_case.n);
+    
+    double** memory_list = (double**)malloc(1 * sizeof(double*));
+    memory_list[0] = follow_case.sortedElements;
+    
+    TestResult test_result;
+    test_result.memory_to_free = memory_list;
+    test_result.memory_count = 1;
+    
+    test_result.result2 = follow; 
+    test_result.result1 = source; 
+    return test_result; 
+}

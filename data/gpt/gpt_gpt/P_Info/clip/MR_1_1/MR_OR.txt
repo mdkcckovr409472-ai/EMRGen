@@ -1,0 +1,16 @@
+int check(TestCase tc) {
+    
+    int* Os = clip(tc.a, tc.lowerLim, tc.upperLim, tc.n);
+    
+    TestCase Tf = change(tc);
+    
+    int* Of = clip(Tf.a, Tf.lowerLim, Tf.upperLim, Tf.n);
+
+    for (int i = 0; i < tc.n; i++) {
+        if (!(Os[i] <= Of[i])) {
+            return 0;
+        }
+    }
+
+    return 1;
+}

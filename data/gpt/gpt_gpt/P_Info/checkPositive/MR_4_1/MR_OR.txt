@@ -1,0 +1,19 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.a;
+    int n = tc.n;
+    
+    bool Os = checkPositive(Ts, n);
+    
+    TestCase Tf_case = change(tc);
+    bool Of = checkPositive(Tf_case.a, Tf_case.n);
+    
+    int is_valid = 0;
+    if ((Os && Of) || (!Os && !Of) || (Os && !Of == false)) {
+        
+        is_valid = 1;
+    }
+    
+    delete[] Tf_case.a;
+    return is_valid;
+}

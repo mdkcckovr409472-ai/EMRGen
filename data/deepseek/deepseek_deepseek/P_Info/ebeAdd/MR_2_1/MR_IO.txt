@@ -1,0 +1,17 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    double k = 5.0; 
+    int n = tf.n1;
+    double* new_b = (double*)malloc(n * sizeof(double));
+    if (new_b == NULL) {
+        
+        return tf;
+    }
+    for (int i = 0; i < n; i++) {
+        new_b[i] = tf.b[i] + k;
+    }
+    
+    tf.b = new_b;
+    
+    return tf;
+}

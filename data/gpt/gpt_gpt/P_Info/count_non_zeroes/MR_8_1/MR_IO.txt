@@ -1,0 +1,19 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_array = new int[tc.n];
+    for (int i = 0; i < tc.n; i++) {
+        new_array[i] = tc.a[i];
+    }
+    
+    for (int i = 0; i < tc.n; i++) {
+        if (new_array[i] != 0) {
+            new_array[i] = 0;
+            break;
+        }
+    }
+    
+    tf.a = new_array;
+    
+    return tf;
+}

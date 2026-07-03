@@ -1,0 +1,14 @@
+TestCase change(TestCase tc) {
+    
+    TestCase tf = tc;
+    
+    int* sorted_a = (int*)malloc(tf.n * sizeof(int));
+    if (!sorted_a) return tf; 
+    
+    memcpy(sorted_a, tf.a, tf.n * sizeof(int));
+    
+    std::sort(sorted_a, sorted_a + tf.n, std::greater<int>());
+    tf.a = sorted_a;
+    
+    return tf;
+}

@@ -1,0 +1,33 @@
+TestCase z29Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.n > 0) {
+        int* follow_case_a = (int*)malloc(t1.n * sizeof(int));
+        if (follow_case_a != NULL) {
+            memcpy(follow_case_a, t1.a, t1.n * sizeof(int));
+            follow_case.a = follow_case_a;
+        } else {
+            
+            return follow_case;
+        }
+    } else {
+        
+        follow_case.a = NULL;
+    }
+    
+    if (follow_case.n < 2) {
+        
+        return follow_case;
+    }
+
+    for (int i = follow_case.n - 1; i > 0; i--) {
+        
+        int j = rand() % (i + 1);
+        
+        int temp = follow_case.a[i];
+        follow_case.a[i] = follow_case.a[j];
+        follow_case.a[j] = temp;
+    }
+
+    return follow_case;
+}

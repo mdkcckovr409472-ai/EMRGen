@@ -1,0 +1,46 @@
+#include <cmath>
+#include <cfloat>
+
+int z41check(double* result1, double* result2, int n) {
+    
+    if (result1 == NULL || result2 == NULL) return 0;
+    if (n <= 0) return 1;
+
+    const double epsilon = 1e-5;
+    
+    for (int i = 0; i < n; i++) {
+        double A = result1[i];
+        double B = result2[i];
+        
+        if (std::isnan(A) || std::isnan(B)) return 0;
+        
+        if (std::isinf(A) || std::isinf(B)) {
+            
+            if (A < B) {
+                
+                return 1;
+            } else if (A > B) {
+                
+                return 0;
+            }
+            
+            continue;
+        }
+        
+        double tol = epsilon * fmax(1.0, fmax(fabs(A), fabs(B)));
+        
+        if (fabs(A - B) > tol) {
+            
+            if (A < B - tol) {
+                
+                return 1;
+            } else {
+                
+                return 0;
+            }
+        }
+        
+    }
+    
+    return 1;
+}

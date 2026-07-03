@@ -1,0 +1,21 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    if (tf.n > 1 && tf.array2 != nullptr) {
+        int* newArray2 = (int*)malloc(tf.n * sizeof(int));
+        
+        for (int i = 0; i < tf.n - 1; i++) {
+            newArray2[i] = tf.array2[i + 1];
+        }
+        newArray2[tf.n - 1] = tf.array2[0];
+        tf.array2 = newArray2;
+    } else if (tf.n == 1 && tf.array2 != nullptr) {
+        
+        int* newArray2 = (int*)malloc(sizeof(int));
+        newArray2[0] = tf.array2[0];
+        tf.array2 = newArray2;
+    } else {
+        
+        tf.array2 = nullptr;
+    }
+    return tf;
+}

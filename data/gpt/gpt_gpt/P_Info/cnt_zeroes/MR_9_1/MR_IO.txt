@@ -1,0 +1,13 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    int* new_arr = new int[tc.n];
+    for(int i = 0; i < tc.n; i++){
+        new_arr[i] = tc.a[i];
+    }
+    if(tf.n > 0){
+        new_arr[tf.n - 1] = 1;
+    }
+    tf.a = new_arr;
+    return tf;
+}

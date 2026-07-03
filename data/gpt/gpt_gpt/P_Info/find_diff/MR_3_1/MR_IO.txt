@@ -1,0 +1,6 @@
+TestCase change(TestCase tc) {
+    TestCase tf = tc;
+    
+    tf.a[0] = INT_MAX;
+    return tf;
+}

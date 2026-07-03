@@ -1,0 +1,25 @@
+int check(TestCase tc) {
+    
+    double* Ts = tc.data;
+    int k = tc.k;
+    double c = tc.c;
+    int n = tc.n;
+    
+    double Os = sumOfPowerOfDeviations(Ts, k, c, n);
+    
+    TestCase Tf = change(tc);
+    double* Tf_data = Tf.data;
+    
+    double Of = sumOfPowerOfDeviations(Tf_data, k, c, n);
+    
+    int is_valid = 0;
+    const double EPSILON = 1e-12;
+    if(fabs(Os - Of) < EPSILON) {
+        is_valid = 1;
+    }
+    
+    if(Tf_data != Ts) {
+        delete[] Tf_data;
+    }
+    return is_valid;
+}

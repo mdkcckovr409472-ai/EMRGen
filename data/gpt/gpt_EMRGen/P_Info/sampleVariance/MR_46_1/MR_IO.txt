@@ -1,0 +1,9 @@
+TestCase z46Change(TestCase t1) {
+    TestCase follow_case = t1;
+
+    if (follow_case.mean != 3.14159) {
+        follow_case.mean = 3.14159;
+    }
+
+    return follow_case;
+}

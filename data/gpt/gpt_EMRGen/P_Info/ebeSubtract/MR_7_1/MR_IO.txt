@@ -1,0 +1,44 @@
+TestCase z7Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    if (t1.a != NULL && t1.n1 > 0) {
+        double* follow_case_a = (double*)malloc(t1.n1 * sizeof(double));
+        if (follow_case_a != NULL) {
+            memcpy(follow_case_a, t1.a, t1.n1 * sizeof(double));
+            follow_case.a = follow_case_a;
+        } else {
+            
+            follow_case.a = NULL;
+        }
+    }
+    
+    if (follow_case.a == NULL || follow_case.n1 <= 0) {
+        
+        return follow_case;
+    }
+
+    int* candidates = (int*)malloc(follow_case.n1 * sizeof(int));
+    if (candidates == NULL) {
+        
+        return follow_case;
+    }
+    int candidate_count = 0;
+    for (int i = 0; i < follow_case.n1; i++) {
+        if (follow_case.a[i] < 1.0) {
+            candidates[candidate_count++] = i;
+        }
+    }
+    if (candidate_count > 0) {
+        
+        static int seeded = 0;
+        if (!seeded) {
+            srand((unsigned int)time(NULL));
+            seeded = 1;
+        }
+        int rand_index = candidates[rand() % candidate_count];
+        follow_case.a[rand_index] = 1.0;
+    }
+    free(candidates);
+
+    return follow_case;
+}

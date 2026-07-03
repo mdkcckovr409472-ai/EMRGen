@@ -1,0 +1,28 @@
+int check(TestCase tc) {
+    
+    double* expected_s = tc.expected;
+    double* observed_s = tc.observed;
+    int n_s = tc.n;
+
+    double Os = chiSquate(expected_s, observed_s, n_s);
+
+    TestCase Tf_case = change(tc);
+
+    double* expected_f = Tf_case.expected;
+    double* observed_f = Tc_case.observed; 
+    int n_f = Tf_case.n;
+
+    double Of = chiSquate(expected_f, observed_f, n_f);
+
+    int is_valid = 0;
+    const double epsilon = 1e-10;
+    if (abs(Os - Of) < epsilon) {
+        is_valid = 1;
+    }
+
+    if (Tf_case.expected != tc.expected) {
+        delete[] Tf_case.expected;
+    }
+
+    return is_valid;
+}

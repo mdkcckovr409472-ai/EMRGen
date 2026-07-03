@@ -1,0 +1,15 @@
+TestCase change(TestCase tc) {
+    
+    TestCase tf = tc;
+
+    double min_val = tc.work[tc.begin];
+    for (int i = tc.begin + 1; i < tc.end; ++i) {
+        if (tc.work[i] < min_val) {
+            min_val = tc.work[i];
+        }
+    }
+
+    tf.work[tc.pivot] = min_val;
+
+    return tf;
+}

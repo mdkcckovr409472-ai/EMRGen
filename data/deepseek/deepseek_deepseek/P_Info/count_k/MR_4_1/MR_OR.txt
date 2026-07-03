@@ -1,0 +1,24 @@
+int check(TestCase tc) {
+    
+    int* a_initial = tc.a;
+    int k_initial = tc.k;
+    int n_initial = tc.n;
+    
+    int Os = count_k(a_initial, k_initial, n_initial);
+    
+    TestCase Tf_case = change(tc);
+    
+    int* a_follow = Tf_case.a;
+    int k_follow = Tf_case.k;
+    int n_follow = Tf_case.n;
+    int Of = count_k(a_follow, k_follow, n_follow);
+    
+    int is_valid = 0;
+    if (Os == Of) {
+        is_valid = 1;
+    }
+    
+    delete[] Tf_case.a;
+    
+    return is_valid;
+}

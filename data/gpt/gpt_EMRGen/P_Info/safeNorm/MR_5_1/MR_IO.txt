@@ -1,0 +1,17 @@
+TestCase z5Change(TestCase t1) {
+    TestCase follow_case = t1;
+    
+    double* follow_case_v = (double*)malloc(t1.n * sizeof(double));
+    memcpy(follow_case_v, t1.v, t1.n * sizeof(double));
+    follow_case.v = follow_case_v;
+    
+    if (follow_case.n <= 0) {
+        return follow_case;
+    }
+    
+    if (follow_case.v[0] > 0.0) {
+        follow_case.v[0] = 0.0;
+    }
+    
+    return follow_case;
+}

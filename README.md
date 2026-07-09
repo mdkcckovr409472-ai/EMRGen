@@ -1,6 +1,6 @@
-# Artifact for the paper "EMRGen: Automated Generation of Executable Metamorphic Relations via LLM-Aided Program Invariants Exploration"
+# Artifact for the paper "EMRGen: Automated Executable Metamorphic RelationGeneration Using Dynamic Program Invariants and Large Language Models"
 
-This repository contains data and code for the paper "EMRGen: Automated Generation of Executable Metamorphic Relations via LLM-Aided Program Invariants Exploration"
+This repository contains data and code for the paper "EMRGen: Automated Executable Metamorphic RelationGeneration Using Dynamic Program Invariants and Large Language Models"
 
 ## Code 
 
@@ -10,6 +10,6 @@ This repository contains data and code for the paper "EMRGen: Automated Generati
 
 * All data used and generated during the implementation, including the benchmark subject programs and experimental datasets.
 
-Please refer to [data.md](data/data-info.md) for more details.
+Please refer to [README.md](data/README.md) for more details.
 
 And please refer to [requirement.txt](requirement.txt) for istallation requirements.
